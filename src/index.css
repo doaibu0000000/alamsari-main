@@ -7,10 +7,4 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  /* Prevent mobile browser from hiding address bar and causing layout shift */
-  height: 100%;
-}
-
-body {
-  height: 100%;
 }
