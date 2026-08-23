@@ -168,7 +168,7 @@ export default function App() {
   // Slideshow navigation disabled for single video
 
   return (
-    <div className="font-sans bg-[#F8FAF8] text-gray-800 antialiased selection:bg-[#2E7D32] selection:text-white min-h-screen">
+    <div className="font-sans bg-[#F8FAF8] text-gray-800 antialiased selection:bg-[#2E7D32] selection:text-white min-h-[100dvh]">
 
       {/* --- 1. NAVBAR --- */}
       <nav className="fixed top-0 left-0 right-0 z-[9999] bg-white border-b border-gray-100 shadow-sm" style={{willChange: 'transform'}}>

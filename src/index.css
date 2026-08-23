@@ -7,4 +7,20 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  /* Prevent layout shift when mobile browser chrome shows/hides */
+  height: -webkit-fill-available;
+}
+
+body {
+  min-height: 100vh;
+  /* Modern mobile browsers: use dynamic viewport height */
+  min-height: 100dvh;
+  /* Prevent overscroll bounce causing navbar to shift on iOS */
+  overscroll-behavior-y: none;
+}
+
+/* Prevent any element from going above the fixed navbar */
+nav[class*="fixed"] {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
