@@ -150,6 +150,18 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentSlide] = useState(0);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsMenuOpen(false);
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      const navbarHeight = 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - navbarHeight;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
 
   // Slideshow navigation disabled for single video
 
@@ -179,6 +191,7 @@ export default function App() {
                 <a
                   key={link.name}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="text-sm font-medium text-gray-600 hover:text-[#2E7D32] transition-colors relative py-1 group"
                 >
                   {link.name}
@@ -191,6 +204,7 @@ export default function App() {
             <div className="hidden md:block">
               <a
                 href="#kontak"
+                onClick={(e) => handleNavClick(e, '#kontak')}
                 className="px-5 py-2.5 rounded-xl bg-[#2E7D32] text-white text-sm font-semibold hover:bg-[#1B5E20] shadow-md hover:shadow-emerald-900/20 hover:scale-105 active:scale-95 transition-all duration-300 inline-block"
               >
                 Hubungi Kami
@@ -222,7 +236,7 @@ export default function App() {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2E7D32] transition-colors"
                 >
                   {link.name}
