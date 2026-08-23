@@ -168,10 +168,10 @@ export default function App() {
   // Slideshow navigation disabled for single video
 
   return (
-    <div className="font-sans bg-[#F8FAF8] text-gray-800 antialiased selection:bg-[#2E7D32] selection:text-white min-h-[100dvh]">
+    <div className="font-sans bg-[#F8FAF8] text-gray-800 antialiased selection:bg-[#2E7D32] selection:text-white min-h-screen">
 
       {/* --- 1. NAVBAR --- */}
-      <nav className="sticky top-0 left-0 right-0 z-[9999] w-full bg-white border-b border-gray-100 shadow-sm">
+      <nav className="fixed top-0 left-0 right-0 z-[9999] bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -255,7 +255,7 @@ export default function App() {
       </nav>
 
       {/* --- 2. HERO SECTION --- */}
-      <section id="beranda" className="w-full bg-[#0d1a0f]">
+      <section id="beranda" className="w-full bg-[#0d1a0f] pt-20">
         <div className="w-full flex justify-center">
           {HERO_SLIDES[currentSlide].video ? (
             <video

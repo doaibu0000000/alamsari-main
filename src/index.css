@@ -7,9 +7,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  /* Prevent mobile browser from hiding address bar and causing layout shift */
+  height: 100%;
 }
 
 body {
-  /* Use dynamic viewport height for better mobile support */
-  min-height: 100dvh;
+  height: 100%;
 }
