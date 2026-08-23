@@ -150,6 +150,21 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentSlide] = useState(0);
 
+  const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsMenuOpen(false);
+    // Wait for the menu close animation to finish before scrolling
+    setTimeout(() => {
+      const id = href.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        const navbarHeight = 80;
+        const top = el.getBoundingClientRect().top + window.scrollY - navbarHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }, 350);
+  };
+
   // Slideshow navigation disabled for single video
 
   return (
@@ -221,7 +236,7 @@ export default function App() {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={(e) => handleMobileNavClick(e, link.href)}
                   className="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-emerald-50 hover:text-[#2E7D32] transition-colors"
                 >
                   {link.name}
@@ -229,8 +244,8 @@ export default function App() {
               ))}
               <a
                 href="#kontak"
-                onClick={() => setIsMenuOpen(false)}
-                className="block text-center w-full mt-4 px-5 py-3 rounded-xl bg-[#2E7D32] text-white font-semibold shadow-md"
+                onClick={(e) => handleMobileNavClick(e, '#kontak')}
+                className="mt-2 w-full block text-center px-5 py-2.5 rounded-xl bg-[#2E7D32] text-white text-sm font-semibold hover:bg-[#1B5E20] transition-all duration-300"
               >
                 Hubungi Kami
               </a>
