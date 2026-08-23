@@ -42,7 +42,7 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    video: '/videos/ALAM SARI.mp4',
+    video: '/videos/alam-sari.mp4',
     image: '/images/hero/slide-1.jpg',
     title: 'Selamat Datang di',
     highlight: 'Lebak Alam Sari Destinasi Wisata',
