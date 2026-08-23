@@ -171,7 +171,7 @@ export default function App() {
     <div className="font-sans bg-[#F8FAF8] text-gray-800 antialiased selection:bg-[#2E7D32] selection:text-white min-h-[100dvh]">
 
       {/* --- 1. NAVBAR --- */}
-      <nav className="fixed top-0 left-0 right-0 z-[9999] bg-white border-b border-gray-100 shadow-sm" style={{willChange: 'transform'}}>
+      <nav className="fixed top-0 left-0 right-0 z-[9999] bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
