@@ -538,7 +538,7 @@ export default function App() {
                   Instagram
                 </a>
                 <a
-                  href="https://wa.me/6281234567890"
+                  href="https://wa.me/6283162227911"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2.5 text-sm text-gray-400 hover:text-white transition-colors group"
